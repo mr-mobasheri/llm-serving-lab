@@ -85,6 +85,8 @@ The driver checks KV capacity, server identity, temperature and memory headroom.
 
 ## Offline verification
 
-Use Python 3.12 with NumPy and Matplotlib to run `bash scripts/rebuild_reports.sh`. This rewrites derived charts, tables, slides and the replay in place. It leaves raw JSON captures intact. The browser replay can also be regenerated using only `python3 -B scripts/build_replay.py`.
+Use Python 3.12 with NumPy, Matplotlib and `qrcode` to run `bash scripts/rebuild_reports.sh`. This rewrites derived charts, tables, slides and the replay in place. It leaves raw JSON captures intact. The browser replay can also be regenerated using only `python3 -B scripts/build_replay.py`.
 
 The [reference data](../experiments/) and new runs are separate. A dashboard snapshot represents one historical measurement. Rebuilding the reports does not replace Grafana archives or load samples into Prometheus.
+
+The slide builder reuses the architecture image embedded in the checked-in `presentation/index.html`. Keep that file when rebuilding, or provide a local `presentation/architecture.png` to replace the cover. The LinkedIn case study is rendered in memory.

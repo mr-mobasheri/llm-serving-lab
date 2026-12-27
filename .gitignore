@@ -21,3 +21,8 @@ __pycache__/
 *.zip
 .env
 .env.*
+
+# Standalone slide exports stay local.
+/presentation/architecture.png
+/presentation/architecture.svg
+/presentation/linkedin.png

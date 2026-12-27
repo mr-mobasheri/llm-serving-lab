@@ -6,9 +6,7 @@ How many concurrent clients can one GPU serve while keeping responses fast? This
 
 ## Serving architecture
 
-![One local vLLM replica streams tokens to clients while Prometheus collects engine and exporter metrics for Grafana](presentation/architecture.png)
-
-[Full-size diagram](presentation/architecture.png) · [Editable SVG](presentation/architecture.svg)
+[Architecture diagram · slide 1](presentation/slides.pdf#page=1)
 
 The load generator sends prompts to the vLLM API. The scheduler batches active sequences and manages the KV cache. The GPU runs Qwen, and the API streams generated tokens back to each client.
 
@@ -58,9 +56,17 @@ The client sends a replacement request as soon as a response finishes. This **cl
 
 These thresholds belong to this experiment. The results describe one local replica and one workload. Production sizing also depends on arrival patterns, prompt lengths, networking and replica startup time. The lab did not run a cloud autoscaler or a multi-GPU deployment.
 
+## Industry case study — LinkedIn
+
+In August 2025, [LinkedIn Engineering](https://www.linkedin.com/blog/engineering/ai/how-we-leveraged-vllm-to-power-our-genai-applications) reported using vLLM for more than 50 GenAI use cases across thousands of hosts. Hiring Assistant reused shared prompt prefixes when evaluating candidates. AI Job Search used batching and streaming to interpret concurrent queries.
+
+On one workload, LinkedIn reported about 10% higher throughput at saturation compared with vLLM 0.6.1.post2 and savings of over 60 GPUs. These figures describe LinkedIn’s deployment. The local experiments did not measure those savings or isolate the impact of prefix caching.
+
+[LinkedIn case study · slide 11](presentation/slides.pdf#page=11)
+
 ## Reproduce the analysis
 
-From the repository root, use Python 3.12 for the offline checks. The replay builder uses only the standard library. Rebuilding the plots also requires NumPy and Matplotlib.
+From the repository root, use Python 3.12 for the offline checks. The replay builder uses only the standard library. Rebuilding the plots and slides also requires NumPy, Matplotlib and the Python package `qrcode`.
 
 ```bash
 python3 -B scripts/build_replay.py
