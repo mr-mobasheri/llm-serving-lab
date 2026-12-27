@@ -1,0 +1,23 @@
+# Local installations, large payloads and private state
+/.venv/
+/downloads/
+/nvidia-*/
+/monitoring/state/
+/monitoring/backups/
+/monitoring/runtime/
+/monitoring/grafana.ini
+/monitoring/provisioning/dashboards/local.yml
+/runs/
+/benchmarks/
+/node_modules/
+/package.json
+/package-lock.json
+/.agents/
+/.codex/
+/.aws/
+__pycache__/
+*.pyc
+*.log
+*.zip
+.env
+.env.*

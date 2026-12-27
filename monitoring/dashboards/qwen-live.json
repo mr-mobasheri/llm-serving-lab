@@ -1,0 +1,1298 @@
+{
+  "uid": "qwen-live",
+  "title": "Qwen Live",
+  "schemaVersion": 39,
+  "version": 5,
+  "panels": [
+    {
+      "type": "row",
+      "title": "Infrastructure",
+      "id": 10,
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 30,
+      "title": "DRAM Throughput",
+      "description": "GPU-wide DRAM throughput relative to sustained peak. Not VRAM capacity or GB/s. CUPTI averages 1 ms samples over 2 s. Gaps indicate missing telemetry. Zero-based adaptive axis, minimum scale 0–3%. Read percentages, not relative line heights.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_cupti_dram_throughput_percent{job=\"lab-host\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "DRAM",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "spanNulls": false,
+            "fillOpacity": 12,
+            "lineWidth": 2,
+            "axisSoftMax": 3
+          },
+          "noValue": "No CUPTI data"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "last",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 31,
+      "title": "Tensor Active",
+      "description": "GPU-wide tensor pipeline activity relative to sustained peak over elapsed cycles. Not a count of active cores. CUPTI averages 1 ms samples over 2 s. Gaps indicate missing telemetry.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_cupti_tensor_active_percent{job=\"lab-host\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "Tensor",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "custom": {
+            "spanNulls": false,
+            "fillOpacity": 12,
+            "lineWidth": 2
+          },
+          "noValue": "No CUPTI data"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "last",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 15,
+      "title": "Output throughput",
+      "description": "Generated tokens per second across all requests, 5-second rate for qwen-demo.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(vllm:generation_tokens_total{model_name=\"qwen-demo\"}[5s]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "output",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: tok/s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "last"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 11,
+      "title": "GPU, CPU and RAM utilization",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_host_gpu_percent",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "GPU busy",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "lab_host_cpu_percent",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "CPU · whole host",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "C",
+          "expr": "lab_host_ram_percent",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "RAM · whole host",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 12,
+      "title": "GPU temperature",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_host_gpu_temp_c",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "GPU",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 9,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 13,
+      "title": "System RAM",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_host_ram_used_gib",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "used (total − available)",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "lab_host_ram_available_gib",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "available",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: GiB",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 9,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "row",
+      "title": "Service Performance",
+      "id": 14,
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 16,
+      "title": "Time to first token",
+      "description": "Server histogram estimates over 30 s.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.5,sum by (le)(rate(vllm:time_to_first_token_seconds_bucket{model_name=\"qwen-demo\"}[30s])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "P50",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95,sum by (le)(rate(vllm:time_to_first_token_seconds_bucket{model_name=\"qwen-demo\"}[30s])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "P95",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 17,
+      "title": "TPOT per request (P95)",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "1000 * histogram_quantile(0.95,sum by (le)(rate(vllm:request_time_per_output_token_seconds_bucket{model_name=\"qwen-demo\"}[30s])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "P95 TPOT",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 18,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 29,
+      "title": "End-to-end latency (P95)",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95,sum by (le)(rate(vllm:e2e_request_latency_seconds_bucket{model_name=\"qwen-demo\"}[30s])))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "P95 end-to-end",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 18,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 18,
+      "title": "Benchmark throughput and SLO goodput",
+      "description": "Client completions over 15 s. Each qualified request meets TTFT ≤ 1 s and TPOT ≤ 20 ms.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(lab_bench_success_total[15s])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "successful requests",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "rate(lab_bench_good_total[15s])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "SLO-qualified requests",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 19,
+      "title": "Requests meeting both SLOs",
+      "description": "Denominator: all finished benchmark attempts. No ratio without traffic.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(lab_bench_good_total[15s])/rate(lab_bench_finished_total[15s])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "met both",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "vector(0.95)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "95% objective",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "row",
+      "title": "Concurrency & Load",
+      "id": 20,
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "description": "Currently running requests and requests in the scheduler queue.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none",
+          "min": 0,
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 12,
+        "h": 8
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "disableTextWrap": false,
+          "editorMode": "builder",
+          "expr": "vllm:num_requests_running{model_name=\"qwen-demo\"}",
+          "fullMetaSearch": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "Num Running",
+          "range": true,
+          "refId": "A",
+          "useBackend": false,
+          "interval": "1s"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "disableTextWrap": false,
+          "editorMode": "builder",
+          "expr": "vllm:num_requests_waiting{model_name=\"qwen-demo\"}",
+          "fullMetaSearch": false,
+          "hide": false,
+          "includeNullMetadata": true,
+          "instant": false,
+          "legendFormat": "Num Waiting",
+          "range": true,
+          "refId": "C",
+          "useBackend": false,
+          "interval": "1s"
+        }
+      ],
+      "title": "Active and waiting requests",
+      "type": "timeseries",
+      "interval": "1s"
+    },
+    {
+      "type": "timeseries",
+      "id": 21,
+      "title": "Offered concurrency",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_bench_target",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "benchmark target",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "vllm:num_requests_running{model_name=\"qwen-demo\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "active sequences",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 35,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "row",
+      "title": "Memory Management",
+      "id": 22,
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 43,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "description": "Share of the engine KV cache blocks currently in use.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percentunit",
+          "min": 0,
+          "decimals": 3
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 8,
+        "h": 8
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "editorMode": "code",
+          "expr": "vllm:kv_cache_usage_perc{model_name=\"qwen-demo\"}",
+          "instant": false,
+          "legendFormat": "GPU Cache Usage",
+          "range": true,
+          "refId": "A",
+          "interval": "1s"
+        }
+      ],
+      "title": "KV cache in use",
+      "type": "timeseries",
+      "interval": "1s"
+    },
+    {
+      "type": "timeseries",
+      "id": 23,
+      "title": "GPU framebuffer memory",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_host_vram_used_mib",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "used",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "lab_host_vram_free_mib",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "free",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: MiB",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 44,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 24,
+      "title": "Preemptions",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(vllm:num_preemptions_total{model_name=\"qwen-demo\"}[15s]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "preemptions",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 44,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "row",
+      "title": "Reliability",
+      "id": 25,
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 26,
+      "title": "Scrape health and thermal status",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"vllm\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "vLLM reachable",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "up{job=\"lab-host\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "host sampler reachable",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "C",
+          "expr": "lab_host_thermal_slowdown",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "GPU HW thermal slowdown",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 53,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 27,
+      "title": "Benchmark error rate",
+      "description": "Only the measured benchmark traffic.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(lab_bench_error_total[15s])/rate(lab_bench_finished_total[15s])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "failed / finished",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 53,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 28,
+      "title": "Completed requests",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(vllm:request_success_total{model_name=\"qwen-demo\"}[15s]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "vLLM success",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "rate(lab_bench_error_total[15s])",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom-local"
+          },
+          "legendFormat": "benchmark failures",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 53,
+        "w": 8,
+        "h": 8
+      }
+    }
+  ],
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "refresh": "2s",
+  "timepicker": {
+    "refresh_intervals": [
+      "2s",
+      "5s",
+      "10s"
+    ]
+  },
+  "timezone": "browser"
+}

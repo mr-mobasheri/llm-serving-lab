@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+<title id="title">LLM Serving Lab — One replica, many clients</title>
+<desc id="description">Clients send prompts to vLLM, which schedules batches on the GPU and streams tokens back. Prometheus scrapes engine metrics and the lab exporter. Grafana displays the results.</desc>
+<defs>
+ <style>
+ text{font-family:"DejaVu Sans",sans-serif;fill:#132e46}
+ .eyebrow{font-size:20px;font-weight:bold;letter-spacing:2px;fill:#00766d}
+ .title{font-size:51px;font-weight:bold;letter-spacing:-1.6px}
+ .head{font-size:29px;font-weight:bold;letter-spacing:-.7px}
+ .body{font-size:23px;fill:#38536a}
+ .label{font-size:19px;font-weight:bold;fill:#00766d}
+ .metric{font-size:19px;font-weight:bold;fill:#315f9f}
+ .box{fill:white;stroke:#cbd9e3;stroke-width:2}
+ .line,.data,.icon{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+ .line{stroke:#00766d;marker-end:url(#green)}
+ .data{stroke:#356bae;stroke-dasharray:8 9;marker-end:url(#blue)}
+ .icon{stroke:#00766d;stroke-width:3.3}
+ </style>
+ <marker id="green" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="18" refX="15" refY="9" orient="auto"><path fill="#00766d" d="M0 0 16 9 0 18Z"/></marker>
+ <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="18" refX="15" refY="9" orient="auto"><path fill="#356bae" d="M0 0 16 9 0 18Z"/></marker>
+</defs>
+<rect width="1600" height="900" fill="white"/>
+<text class="title" x="63" y="108">One replica, many clients</text>
+<path class="line" d="M1100 61h68"/><text class="label" x="1190" y="68">Inference</text>
+<path class="data" d="M1100 106h68"/><text class="metric" x="1190" y="113">Metrics</text>
+<path d="M65 157H1535" stroke="#d3dfe7" stroke-width="2"/>
+<rect x="566" y="181" width="992" height="313" rx="24" fill="#eaf7f4"/>
+<text class="eyebrow" x="600" y="217">vLLM REPLICA</text>
+<rect class="box" x="65" y="240" width="355" height="228" rx="17"/>
+<g class="icon" transform="translate(95 275)">
+ <rect width="48" height="33" rx="5"/><path d="M10 10l7 6-7 6m14 0h9M24 33v8m-11 0h22"/>
+</g>
+<text class="head" x="95" y="369">Load generator</text>
+<text class="body" x="95" y="415">1–64 concurrent clients</text>
+<rect x="595" y="240" width="410" height="228" rx="17" fill="#12364a"/>
+<g fill="none" stroke="#72e0c3" stroke-width="3" transform="translate(625 275)">
+ <rect width="49" height="17" rx="4"/><rect y="24" width="49" height="17" rx="4"/>
+ <path d="M8 9h6m-6 24h6m8-24h17m-17 24h17"/>
+</g>
+<text class="head" x="625" y="369" style="fill:white">vLLM API + scheduler</text>
+<text class="body" x="625" y="415" style="fill:#e2f2f7">Batching and KV cache</text>
+<rect class="box" x="1180" y="240" width="355" height="228" rx="17"/>
+<g class="icon" transform="translate(1214 277)">
+ <rect x="3" y="3" width="36" height="36" rx="4"/><rect x="12" y="12" width="18" height="18" rx="1"/>
+ <path d="M-3 12H3m-6 9H3m-6 9H3M39 12h6m-6 9h6m-6 9h6M12-3v6m9-6v6m9-6v6M12 39v6m9-6v6m9-6v6"/>
+</g>
+<text class="head" x="1210" y="369">RTX 4050 Laptop</text>
+<text class="body" x="1210" y="415">Qwen2.5 0.5B · BF16</text>
+<g text-anchor="middle">
+ <text class="label" x="507" y="298">Prompts</text><text class="label" x="507" y="424">Token stream</text>
+ <text class="label" x="1092" y="298">Batches</text><text class="label" x="1092" y="424">Tokens</text>
+</g>
+<path class="line" d="M421 319H591"/><path class="line" d="M594 386H424"/>
+<path class="line" d="M1006 319H1176"/><path class="line" d="M1179 386H1009"/>
+<path class="data" d="M242 470V515Q242 535 262 535H1209Q1229 535 1229 555V607"/>
+<text class="metric" x="285" y="519">Client metrics</text>
+<path d="M800 511V558" stroke="#fff" stroke-width="18"/>
+<path class="data" d="M800 470V607"/>
+<text class="metric" x="820" y="580">Engine metrics</text>
+<path class="data" d="M1414 470V607"/>
+<text class="metric" x="1395" y="575" text-anchor="end">GPU</text>
+<rect class="box" x="65" y="610" width="355" height="193" rx="17"/>
+<rect class="box" x="595" y="610" width="410" height="193" rx="17"/>
+<rect class="box" x="1180" y="610" width="355" height="193" rx="17"/>
+<g fill="none" stroke="#356bae" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M95 640v39h44M103 665l10-13 9 6 16-19"/>
+ <ellipse cx="648" cy="645" rx="22" ry="8"/><path d="M626 645v27c0 11 44 11 44 0v-27m-44 13c0 11 44 11 44 0"/>
+ <path d="M1210 659h10l6-15 9 32 7-17h14"/>
+</g>
+<text class="head" x="95" y="722">Grafana</text>
+<text class="body" x="95" y="766">Latency and goodput</text>
+<text class="head" x="625" y="722">Prometheus</text>
+<text class="body" x="625" y="766">Time-series storage</text>
+<text class="head" x="1210" y="722">Lab exporter</text>
+<text class="body" x="1210" y="766">Host, GPU and CUPTI</text>
+<path class="data" d="M1179 711H1009"/>
+<path class="data" d="M594 711H424"/>
+</svg>

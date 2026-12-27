@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-12-20T19:28:47.986676+03:30",
+  "kernel": "6.14.0-33-generic",
+  "model": {
+    "id": "qwen-demo",
+    "object": "model",
+    "created": 1797782327,
+    "owned_by": "vllm",
+    "root": "downloads/model/Qwen2.5-0.5B-Instruct",
+    "parent": null,
+    "max_model_len": 1024
+  },
+  "gpu": "name, driver_version, compute_cap, memory.total [MiB]\nNVIDIA GeForce RTX 4050 Laptop GPU, 620.73.04, 8.9, 6141 MiB",
+  "server": ".venv/bin/python .venv/bin/vllm serve downloads/model/Qwen2.5-0.5B-Instruct --served-model-name qwen-demo --dtype bfloat16 --max-model-len 1024 --max-num-seqs 4 --max-num-batched-tokens 1024 --gpu-memory-utilization 0.75 --enforce-eager --host 127.0.0.1 --port 8000",
+  "grafana": "13.2.2",
+  "prometheus": "3.13.7",
+  "rows": [
+    "Infrastructure",
+    "Service Performance",
+    "Concurrency & Load",
+    "Memory Management",
+    "Reliability"
+  ],
+  "hardware_thermal_sensor": [
+    {
+      "metric": {
+        "__name__": "lab_host_thermal_slowdown",
+        "instance": "127.0.0.1:9116",
+        "job": "lab-host"
+      },
+      "value": [
+        1797782328.041,
+        "0"
+      ]
+    }
+  ],
+  "scrape_targets": [
+    [
+      "lab-host",
+      "up"
+    ],
+    [
+      "vllm",
+      "up"
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    ".venv/bin/python",
+    ".venv/bin/vllm",
+    "serve",
+    "downloads/model/Qwen2.5-0.5B-Instruct",
+    "--served-model-name",
+    "qwen-demo",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "1024",
+    "--max-num-seqs",
+    "64",
+    "--max-num-batched-tokens",
+    "1024",
+    "--gpu-memory-utilization",
+    "0.75",
+    "--enforce-eager",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000"
+  ],
+  "kv_tokens": 247536
+}

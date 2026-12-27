@@ -1,0 +1,40 @@
+{
+  "mode": "validate",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "model": "Qwen2.5-0.5B-Instruct",
+  "dtype": "bfloat16",
+  "input": 256,
+  "output": 128,
+  "order": [
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      2,
+      4,
+      1
+    ],
+    [
+      4,
+      1,
+      2
+    ]
+  ],
+  "seed": 4050,
+  "vllm": "0.11.0",
+  "params": {
+    "dtype": "bfloat16",
+    "max_model_len": 1024,
+    "max_num_seqs": 4,
+    "max_num_batched_tokens": 1024,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.75,
+    "enable_prefix_caching": false,
+    "async_scheduling": false,
+    "trust_remote_code": false,
+    "seed": 4050
+  }
+}

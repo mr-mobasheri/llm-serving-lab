@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafana archives | LLM Serving Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101217;color:#f5f6fa;font:16px/1.6 system-ui,sans-serif}
+main{max-width:980px;margin:6vh auto;padding:0 24px}h1{font-size:clamp(24px,4vw,36px);margin:0}
+p,span{color:#bcc5d4}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px;margin:24px 0}
+a{background:#1b1e25;border:1px solid #373e4a;border-radius:10px;padding:22px;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+strong{font-size:21px}b{color:#ffac66;font-size:15px;margin-top:auto;padding-top:10px}a:hover,a:focus-visible{border-color:#ffac66;background:#232730}
+footer{border-top:1px solid #363b45;color:#bcc5d4;padding-top:14px;font-size:14px}
+</style>
+<main><h1>LLM Serving Lab · Grafana archives</h1>
+<p>Choose an experiment to open its recorded dashboard in your local Grafana.</p>
+<nav>
+<a href="http://127.0.0.1:3000/d/qwen-archive-01/archive-01-serial" target="_blank" rel="noopener"><strong>01 · Serial requests</strong><span>Follow 32 completions from one client and compare rates across time.</span><b>Open in Grafana ↗</b></a>
+<a href="http://127.0.0.1:3000/d/qwen-archive-02/archive-02-batching" target="_blank" rel="noopener"><strong>02 · Batching</strong><span>Track active requests, tokens per step and total output.</span><b>Open in Grafana ↗</b></a>
+<a href="http://127.0.0.1:3000/d/qwen-archive-03/archive-03-queue-and-slo" target="_blank" rel="noopener"><strong>03 · Queues and SLOs</strong><span>See how first-token delay separates success rate from goodput.</span><b>Open in Grafana ↗</b></a>
+<a href="http://127.0.0.1:3000/d/qwen-archive-04/archive-04-capacity-41-47-round-1" target="_blank" rel="noopener"><strong>04 · Replica capacity</strong><span>Explore the first run at 41–47 clients and the 20 ms token deadline.</span><b>Open in Grafana ↗</b></a>
+</nav>
+<footer>These links use Grafana at 127.0.0.1:3000. The project stack loads the archives automatically. For a separate instance, import the four qwen-archive JSON files in monitoring/dashboards first.</footer></main></html>

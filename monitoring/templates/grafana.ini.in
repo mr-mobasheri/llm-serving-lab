@@ -1,0 +1,27 @@
+[paths]
+data = @PROJECT_ROOT@/monitoring/state/grafana
+logs = @PROJECT_ROOT@/monitoring/state/logs
+plugins = @PROJECT_ROOT@/monitoring/state/plugins
+provisioning = @PROJECT_ROOT@/monitoring/provisioning
+[server]
+http_addr = 127.0.0.1
+http_port = 3000
+root_url = http://127.0.0.1:3000/
+[security]
+admin_password = $__file{@PROJECT_ROOT@/monitoring/state/admin-password}
+secret_key = $__file{@PROJECT_ROOT@/monitoring/state/secret-key}
+[auth.anonymous]
+enabled = true
+org_role = Viewer
+[users]
+allow_sign_up = false
+[analytics]
+reporting_enabled = false
+check_for_updates = false
+check_for_plugin_updates = false
+[news]
+news_feed_enabled = false
+[plugins]
+preinstall_disabled = true
+[dashboards]
+min_refresh_interval = 1s

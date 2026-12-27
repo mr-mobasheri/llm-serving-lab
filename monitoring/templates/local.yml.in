@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: local-vllm
+    type: file
+    options:
+      path: @PROJECT_ROOT@/monitoring/dashboards

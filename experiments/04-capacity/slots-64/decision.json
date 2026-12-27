@@ -1,0 +1,12 @@
+{
+  "capacity": 45,
+  "best_goodput_at": 44,
+  "near_best_at": 43,
+  "stable_capacity": 45,
+  "peak_at": 64,
+  "first_95pct_of_observed_peak": 64,
+  "first_sub10pct_growth_main_grid": [
+    32,
+    40
+  ]
+}

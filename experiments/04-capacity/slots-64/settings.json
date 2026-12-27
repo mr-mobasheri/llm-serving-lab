@@ -1,0 +1,60 @@
+{
+  "experiment": 4,
+  "requests": 128,
+  "repeats": 3,
+  "order": [
+    [
+      1,
+      4,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ],
+    [
+      64,
+      56,
+      48,
+      40,
+      32,
+      24,
+      16,
+      8,
+      4,
+      1
+    ],
+    [
+      24,
+      56,
+      16,
+      48,
+      1,
+      32,
+      64,
+      8,
+      40,
+      4
+    ]
+  ],
+  "model": "qwen-demo",
+  "model_precision": "BF16",
+  "max_model_len": 1024,
+  "max_num_seqs": 64,
+  "max_num_batched_tokens": 1024,
+  "gpu_memory_utilization": 0.75,
+  "enforce_eager": true,
+  "input_tokens": 256,
+  "output_tokens": 128,
+  "seed": 4050,
+  "slo_ms": {
+    "ttft": 1000,
+    "tpot": 20
+  },
+  "kv_capacity_tokens": 247536,
+  "target_pct": 95,
+  "concurrency_mode": "closed loop"
+}

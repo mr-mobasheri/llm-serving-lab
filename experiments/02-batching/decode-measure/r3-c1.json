@@ -1,0 +1,1163 @@
+{
+  "repeat": 3,
+  "concurrency": 1,
+  "decode_steps": 127,
+  "decode_tokens": 127,
+  "read_bytes": 42044319616.0,
+  "write_bytes": 45542528.0,
+  "read_bytes_per_token": 331057634.77165353,
+  "read_MiB_per_token": 315.72116353192666,
+  "read_MiB_per_step": 315.72116353192666,
+  "steps": [
+    {
+      "step": 0,
+      "phase": "prefill",
+      "scheduled_tokens": 256,
+      "outputs": 1,
+      "prior_context": []
+    },
+    {
+      "step": 1,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        256
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        257
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        258
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        259
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        260
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        261
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        262
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        263
+      ]
+    },
+    {
+      "step": 9,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        264
+      ]
+    },
+    {
+      "step": 10,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        265
+      ]
+    },
+    {
+      "step": 11,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        266
+      ]
+    },
+    {
+      "step": 12,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        267
+      ]
+    },
+    {
+      "step": 13,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        268
+      ]
+    },
+    {
+      "step": 14,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        269
+      ]
+    },
+    {
+      "step": 15,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        270
+      ]
+    },
+    {
+      "step": 16,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        271
+      ]
+    },
+    {
+      "step": 17,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        272
+      ]
+    },
+    {
+      "step": 18,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        273
+      ]
+    },
+    {
+      "step": 19,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        274
+      ]
+    },
+    {
+      "step": 20,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        275
+      ]
+    },
+    {
+      "step": 21,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        276
+      ]
+    },
+    {
+      "step": 22,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        277
+      ]
+    },
+    {
+      "step": 23,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        278
+      ]
+    },
+    {
+      "step": 24,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        279
+      ]
+    },
+    {
+      "step": 25,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        280
+      ]
+    },
+    {
+      "step": 26,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        281
+      ]
+    },
+    {
+      "step": 27,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        282
+      ]
+    },
+    {
+      "step": 28,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        283
+      ]
+    },
+    {
+      "step": 29,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        284
+      ]
+    },
+    {
+      "step": 30,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        285
+      ]
+    },
+    {
+      "step": 31,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        286
+      ]
+    },
+    {
+      "step": 32,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        287
+      ]
+    },
+    {
+      "step": 33,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        288
+      ]
+    },
+    {
+      "step": 34,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        289
+      ]
+    },
+    {
+      "step": 35,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        290
+      ]
+    },
+    {
+      "step": 36,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        291
+      ]
+    },
+    {
+      "step": 37,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        292
+      ]
+    },
+    {
+      "step": 38,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        293
+      ]
+    },
+    {
+      "step": 39,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        294
+      ]
+    },
+    {
+      "step": 40,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        295
+      ]
+    },
+    {
+      "step": 41,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        296
+      ]
+    },
+    {
+      "step": 42,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        297
+      ]
+    },
+    {
+      "step": 43,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        298
+      ]
+    },
+    {
+      "step": 44,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        299
+      ]
+    },
+    {
+      "step": 45,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        300
+      ]
+    },
+    {
+      "step": 46,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        301
+      ]
+    },
+    {
+      "step": 47,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        302
+      ]
+    },
+    {
+      "step": 48,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        303
+      ]
+    },
+    {
+      "step": 49,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        304
+      ]
+    },
+    {
+      "step": 50,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        305
+      ]
+    },
+    {
+      "step": 51,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        306
+      ]
+    },
+    {
+      "step": 52,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        307
+      ]
+    },
+    {
+      "step": 53,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        308
+      ]
+    },
+    {
+      "step": 54,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        309
+      ]
+    },
+    {
+      "step": 55,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        310
+      ]
+    },
+    {
+      "step": 56,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        311
+      ]
+    },
+    {
+      "step": 57,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        312
+      ]
+    },
+    {
+      "step": 58,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        313
+      ]
+    },
+    {
+      "step": 59,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        314
+      ]
+    },
+    {
+      "step": 60,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        315
+      ]
+    },
+    {
+      "step": 61,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        316
+      ]
+    },
+    {
+      "step": 62,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        317
+      ]
+    },
+    {
+      "step": 63,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        318
+      ]
+    },
+    {
+      "step": 64,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        319
+      ]
+    },
+    {
+      "step": 65,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        320
+      ]
+    },
+    {
+      "step": 66,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        321
+      ]
+    },
+    {
+      "step": 67,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        322
+      ]
+    },
+    {
+      "step": 68,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        323
+      ]
+    },
+    {
+      "step": 69,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        324
+      ]
+    },
+    {
+      "step": 70,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        325
+      ]
+    },
+    {
+      "step": 71,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        326
+      ]
+    },
+    {
+      "step": 72,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        327
+      ]
+    },
+    {
+      "step": 73,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        328
+      ]
+    },
+    {
+      "step": 74,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        329
+      ]
+    },
+    {
+      "step": 75,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        330
+      ]
+    },
+    {
+      "step": 76,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        331
+      ]
+    },
+    {
+      "step": 77,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        332
+      ]
+    },
+    {
+      "step": 78,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        333
+      ]
+    },
+    {
+      "step": 79,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        334
+      ]
+    },
+    {
+      "step": 80,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        335
+      ]
+    },
+    {
+      "step": 81,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        336
+      ]
+    },
+    {
+      "step": 82,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        337
+      ]
+    },
+    {
+      "step": 83,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        338
+      ]
+    },
+    {
+      "step": 84,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        339
+      ]
+    },
+    {
+      "step": 85,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        340
+      ]
+    },
+    {
+      "step": 86,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        341
+      ]
+    },
+    {
+      "step": 87,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        342
+      ]
+    },
+    {
+      "step": 88,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        343
+      ]
+    },
+    {
+      "step": 89,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        344
+      ]
+    },
+    {
+      "step": 90,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        345
+      ]
+    },
+    {
+      "step": 91,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        346
+      ]
+    },
+    {
+      "step": 92,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        347
+      ]
+    },
+    {
+      "step": 93,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        348
+      ]
+    },
+    {
+      "step": 94,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        349
+      ]
+    },
+    {
+      "step": 95,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        350
+      ]
+    },
+    {
+      "step": 96,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        351
+      ]
+    },
+    {
+      "step": 97,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        352
+      ]
+    },
+    {
+      "step": 98,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        353
+      ]
+    },
+    {
+      "step": 99,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        354
+      ]
+    },
+    {
+      "step": 100,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        355
+      ]
+    },
+    {
+      "step": 101,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        356
+      ]
+    },
+    {
+      "step": 102,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        357
+      ]
+    },
+    {
+      "step": 103,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        358
+      ]
+    },
+    {
+      "step": 104,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        359
+      ]
+    },
+    {
+      "step": 105,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        360
+      ]
+    },
+    {
+      "step": 106,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        361
+      ]
+    },
+    {
+      "step": 107,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        362
+      ]
+    },
+    {
+      "step": 108,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        363
+      ]
+    },
+    {
+      "step": 109,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        364
+      ]
+    },
+    {
+      "step": 110,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        365
+      ]
+    },
+    {
+      "step": 111,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        366
+      ]
+    },
+    {
+      "step": 112,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        367
+      ]
+    },
+    {
+      "step": 113,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        368
+      ]
+    },
+    {
+      "step": 114,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        369
+      ]
+    },
+    {
+      "step": 115,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        370
+      ]
+    },
+    {
+      "step": 116,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        371
+      ]
+    },
+    {
+      "step": 117,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        372
+      ]
+    },
+    {
+      "step": 118,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        373
+      ]
+    },
+    {
+      "step": 119,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        374
+      ]
+    },
+    {
+      "step": 120,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        375
+      ]
+    },
+    {
+      "step": 121,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        376
+      ]
+    },
+    {
+      "step": 122,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        377
+      ]
+    },
+    {
+      "step": 123,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        378
+      ]
+    },
+    {
+      "step": 124,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        379
+      ]
+    },
+    {
+      "step": 125,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        380
+      ]
+    },
+    {
+      "step": 126,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        381
+      ]
+    },
+    {
+      "step": 127,
+      "phase": "decode",
+      "scheduled_tokens": 1,
+      "outputs": 1,
+      "prior_context": [
+        382
+      ]
+    }
+  ]
+}

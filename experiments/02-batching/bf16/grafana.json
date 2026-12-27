@@ -1,0 +1,670 @@
+{
+  "results": {
+    "DRAM": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "DRAM",
+            "meta": {
+              "type": "timeseries-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "calculatedMinStep": 1000,
+                "resultType": "matrix"
+              },
+              "executedQueryString": "Expr: lab_cupti_dram_throughput_percent{job=\"lab-host\"}\nStep: 1s"
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 1000
+                }
+              },
+              {
+                "name": "lab_cupti_dram_throughput_percent",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "lab_cupti_dram_throughput_percent",
+                  "instance": "127.0.0.1:9116",
+                  "job": "lab-host"
+                },
+                "config": {
+                  "displayNameFromDS": "lab_cupti_dram_throughput_percent{instance=\"127.0.0.1:9116\", job=\"lab-host\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1798314777000,
+                1798314778000,
+                1798314779000,
+                1798314780000,
+                1798314781000,
+                1798314782000,
+                1798314783000,
+                1798314784000,
+                1798314785000,
+                1798314786000,
+                1798314787000,
+                1798314788000,
+                1798314789000,
+                1798314790000,
+                1798314791000,
+                1798314792000,
+                1798314793000,
+                1798314794000,
+                1798314795000,
+                1798314796000,
+                1798314797000,
+                1798314798000,
+                1798314799000,
+                1798314800000,
+                1798314801000,
+                1798314802000,
+                1798314803000
+              ],
+              [
+                0.0131016,
+                0.0133611,
+                0.0133611,
+                0.0127181,
+                0.0127181,
+                0.0126264,
+                0.0126264,
+                0.0128687,
+                0.0128687,
+                0.0128687,
+                0.0131866,
+                0.0131866,
+                1.4029,
+                1.4029,
+                1.86626,
+                1.86626,
+                1.87224,
+                1.87224,
+                1.86701,
+                1.86701,
+                0.409708,
+                0.409708,
+                2.30877e-05,
+                2.30877e-05,
+                0.0181357,
+                0.0181357,
+                0.0129167
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "SM": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "SM",
+            "meta": {
+              "type": "timeseries-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "calculatedMinStep": 1000,
+                "resultType": "matrix"
+              },
+              "executedQueryString": "Expr: lab_cupti_sm_active_percent{job=\"lab-host\"}\nStep: 1s"
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 1000
+                }
+              },
+              {
+                "name": "lab_cupti_sm_active_percent",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "lab_cupti_sm_active_percent",
+                  "instance": "127.0.0.1:9116",
+                  "job": "lab-host"
+                },
+                "config": {
+                  "displayNameFromDS": "lab_cupti_sm_active_percent{instance=\"127.0.0.1:9116\", job=\"lab-host\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1798314777000,
+                1798314778000,
+                1798314779000,
+                1798314780000,
+                1798314781000,
+                1798314782000,
+                1798314783000,
+                1798314784000,
+                1798314785000,
+                1798314786000,
+                1798314787000,
+                1798314788000,
+                1798314789000,
+                1798314790000,
+                1798314791000,
+                1798314792000,
+                1798314793000,
+                1798314794000,
+                1798314795000,
+                1798314796000,
+                1798314797000,
+                1798314798000,
+                1798314799000,
+                1798314800000,
+                1798314801000,
+                1798314802000,
+                1798314803000
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                69.4518,
+                69.4518,
+                97.3511,
+                97.3511,
+                97.5494,
+                97.5494,
+                97.2773,
+                97.2773,
+                20.2818,
+                20.2818,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "Tensor": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "Tensor",
+            "meta": {
+              "type": "timeseries-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "calculatedMinStep": 1000,
+                "resultType": "matrix"
+              },
+              "executedQueryString": "Expr: lab_cupti_tensor_active_percent{job=\"lab-host\"}\nStep: 1s"
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 1000
+                }
+              },
+              {
+                "name": "lab_cupti_tensor_active_percent",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "lab_cupti_tensor_active_percent",
+                  "instance": "127.0.0.1:9116",
+                  "job": "lab-host"
+                },
+                "config": {
+                  "displayNameFromDS": "lab_cupti_tensor_active_percent{instance=\"127.0.0.1:9116\", job=\"lab-host\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1798314777000,
+                1798314778000,
+                1798314779000,
+                1798314780000,
+                1798314781000,
+                1798314782000,
+                1798314783000,
+                1798314784000,
+                1798314785000,
+                1798314786000,
+                1798314787000,
+                1798314788000,
+                1798314789000,
+                1798314790000,
+                1798314791000,
+                1798314792000,
+                1798314793000,
+                1798314794000,
+                1798314795000,
+                1798314796000,
+                1798314797000,
+                1798314798000,
+                1798314799000,
+                1798314800000,
+                1798314801000,
+                1798314802000,
+                1798314803000
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                34.2558,
+                34.2558,
+                48.0268,
+                48.0268,
+                48.1248,
+                48.1248,
+                47.9903,
+                47.9903,
+                10.0058,
+                10.0058,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "busy": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "busy",
+            "meta": {
+              "type": "timeseries-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "calculatedMinStep": 1000,
+                "resultType": "matrix"
+              },
+              "executedQueryString": "Expr: lab_host_gpu_percent\nStep: 1s"
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 1000
+                }
+              },
+              {
+                "name": "lab_host_gpu_percent",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "lab_host_gpu_percent",
+                  "instance": "127.0.0.1:9116",
+                  "job": "lab-host"
+                },
+                "config": {
+                  "displayNameFromDS": "lab_host_gpu_percent{instance=\"127.0.0.1:9116\", job=\"lab-host\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1798314777000,
+                1798314778000,
+                1798314779000,
+                1798314780000,
+                1798314781000,
+                1798314782000,
+                1798314783000,
+                1798314784000,
+                1798314785000,
+                1798314786000,
+                1798314787000,
+                1798314788000,
+                1798314789000,
+                1798314790000,
+                1798314791000,
+                1798314792000,
+                1798314793000,
+                1798314794000,
+                1798314795000,
+                1798314796000,
+                1798314797000,
+                1798314798000,
+                1798314799000,
+                1798314800000,
+                1798314801000,
+                1798314802000,
+                1798314803000
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                100,
+                94,
+                95,
+                100,
+                100,
+                100,
+                100,
+                99,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "temp": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "temp",
+            "meta": {
+              "type": "timeseries-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "calculatedMinStep": 1000,
+                "resultType": "matrix"
+              },
+              "executedQueryString": "Expr: lab_host_gpu_temp_c\nStep: 1s"
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 1000
+                }
+              },
+              {
+                "name": "lab_host_gpu_temp_c",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "lab_host_gpu_temp_c",
+                  "instance": "127.0.0.1:9116",
+                  "job": "lab-host"
+                },
+                "config": {
+                  "displayNameFromDS": "lab_host_gpu_temp_c{instance=\"127.0.0.1:9116\", job=\"lab-host\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1798314777000,
+                1798314778000,
+                1798314779000,
+                1798314780000,
+                1798314781000,
+                1798314782000,
+                1798314783000,
+                1798314784000,
+                1798314785000,
+                1798314786000,
+                1798314787000,
+                1798314788000,
+                1798314789000,
+                1798314790000,
+                1798314791000,
+                1798314792000,
+                1798314793000,
+                1798314794000,
+                1798314795000,
+                1798314796000,
+                1798314797000,
+                1798314798000,
+                1798314799000,
+                1798314800000,
+                1798314801000,
+                1798314802000,
+                1798314803000
+              ],
+              [
+                43.92,
+                43.92,
+                43.98,
+                43.98,
+                44.17,
+                44.23,
+                44.2,
+                44.23,
+                44.26,
+                44.26,
+                44.43,
+                51.28,
+                52.41,
+                54.43,
+                55.11,
+                55.76,
+                56.58,
+                57.09,
+                57.48,
+                54.88,
+                54.74,
+                52.53,
+                52.44,
+                50.32,
+                50.26,
+                49.84,
+                49.41
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "thermal": {
+      "status": 200,
+      "frames": [
+        {
+          "schema": {
+            "refId": "thermal",
+            "meta": {
+              "type": "timeseries-multi",
+              "typeVersion": [
+                0,
+                1
+              ],
+              "custom": {
+                "calculatedMinStep": 1000,
+                "resultType": "matrix"
+              },
+              "executedQueryString": "Expr: lab_host_thermal_slowdown\nStep: 1s"
+            },
+            "fields": [
+              {
+                "name": "Time",
+                "type": "time",
+                "typeInfo": {
+                  "frame": "time.Time"
+                },
+                "config": {
+                  "interval": 1000
+                }
+              },
+              {
+                "name": "lab_host_thermal_slowdown",
+                "type": "number",
+                "typeInfo": {
+                  "frame": "float64"
+                },
+                "labels": {
+                  "__name__": "lab_host_thermal_slowdown",
+                  "instance": "127.0.0.1:9116",
+                  "job": "lab-host"
+                },
+                "config": {
+                  "displayNameFromDS": "lab_host_thermal_slowdown{instance=\"127.0.0.1:9116\", job=\"lab-host\"}"
+                }
+              }
+            ]
+          },
+          "data": {
+            "values": [
+              [
+                1798314777000,
+                1798314778000,
+                1798314779000,
+                1798314780000,
+                1798314781000,
+                1798314782000,
+                1798314783000,
+                1798314784000,
+                1798314785000,
+                1798314786000,
+                1798314787000,
+                1798314788000,
+                1798314789000,
+                1798314790000,
+                1798314791000,
+                1798314792000,
+                1798314793000,
+                1798314794000,
+                1798314795000,
+                1798314796000,
+                1798314797000,
+                1798314798000,
+                1798314799000,
+                1798314800000,
+                1798314801000,
+                1798314802000,
+                1798314803000
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

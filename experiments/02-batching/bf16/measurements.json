@@ -1,0 +1,140 @@
+{
+  "start": 1798314778.7617867,
+  "output": [
+    [
+      1798314783.8268626,
+      "Grafana: DRAM=0.0128687%  Tensor=0%"
+    ],
+    [
+      1798314786.0171998,
+      "Starting 8 seconds of BF16 matrix multiplication. No vLLM requests."
+    ],
+    [
+      1798314787.0246856,
+      "Grafana: DRAM=0.0131866%  Tensor=0%"
+    ],
+    [
+      1798314788.0311906,
+      "Grafana: DRAM=0.0131866%  Tensor=0%"
+    ],
+    [
+      1798314789.0359588,
+      "Grafana: DRAM=1.4029%  Tensor=34.2558%"
+    ],
+    [
+      1798314790.0475955,
+      "Grafana: DRAM=1.4029%  Tensor=34.2558%"
+    ],
+    [
+      1798314791.0566778,
+      "Grafana: DRAM=1.86626%  Tensor=48.0268%"
+    ],
+    [
+      1798314792.067941,
+      "Grafana: DRAM=1.86626%  Tensor=48.0268%"
+    ],
+    [
+      1798314793.077496,
+      "Grafana: DRAM=1.87224%  Tensor=48.1248%"
+    ],
+    [
+      1798314794.0272756,
+      "Grafana: DRAM=1.87224%  Tensor=48.1248%"
+    ],
+    [
+      1798314794.027319,
+      "DRAM: before=0.0128687%  highest observed=1.87224%"
+    ],
+    [
+      1798314794.0273244,
+      "Tensor: before=0%  highest observed=48.1248%"
+    ],
+    [
+      1798314794.027329,
+      "Both Grafana queries returned higher values during GPU work."
+    ]
+  ],
+  "code": 0,
+  "process_exit": 1798314794.9804373,
+  "end": 1798314802.9806962,
+  "samples": [
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 0.0133611,
+      "finished": 1798314777.129691
+    },
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 0.0127181,
+      "finished": 1798314779.1989558
+    },
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 0.0126264,
+      "finished": 1798314781.2605004
+    },
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 0.0128687,
+      "finished": 1798314783.3236141
+    },
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 0.0131866,
+      "finished": 1798314785.3878245
+    },
+    {
+      "lab_cupti_sm_active_percent": 69.4518,
+      "lab_cupti_tensor_active_percent": 34.2558,
+      "lab_cupti_dram_throughput_percent": 1.4029,
+      "finished": 1798314787.4467697
+    },
+    {
+      "lab_cupti_sm_active_percent": 97.3511,
+      "lab_cupti_tensor_active_percent": 48.0268,
+      "lab_cupti_dram_throughput_percent": 1.86626,
+      "finished": 1798314789.4877129
+    },
+    {
+      "lab_cupti_sm_active_percent": 97.5494,
+      "lab_cupti_tensor_active_percent": 48.1248,
+      "lab_cupti_dram_throughput_percent": 1.87224,
+      "finished": 1798314791.5307517
+    },
+    {
+      "lab_cupti_sm_active_percent": 97.2773,
+      "lab_cupti_tensor_active_percent": 47.9903,
+      "lab_cupti_dram_throughput_percent": 1.86701,
+      "finished": 1798314793.5707562
+    },
+    {
+      "lab_cupti_sm_active_percent": 20.2818,
+      "lab_cupti_tensor_active_percent": 10.0058,
+      "lab_cupti_dram_throughput_percent": 0.409708,
+      "finished": 1798314795.6185973
+    },
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 2.30877e-05,
+      "finished": 1798314797.6564395
+    },
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 0.0181357,
+      "finished": 1798314799.7119837
+    },
+    {
+      "lab_cupti_sm_active_percent": 0.0,
+      "lab_cupti_tensor_active_percent": 0.0,
+      "lab_cupti_dram_throughput_percent": 0.0129167,
+      "finished": 1798314801.775444
+    }
+  ]
+}

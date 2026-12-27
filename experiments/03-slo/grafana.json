@@ -1,0 +1,2365 @@
+{
+  "url": "http://127.0.0.1:3000/d/qwen-class/qwen-c2b7-classroom?from=1798315952841&to=1798315998951&kiosk",
+  "queries": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_bench_demo_done and on() (max_over_time(lab_bench_target[5s]) > 0)",
+      "instant": false,
+      "legendFormat": "Completed",
+      "range": true,
+      "refId": "2A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "sum(rate(vllm:generation_tokens_total{model_name=\"qwen-demo\"}[5s]))",
+      "instant": false,
+      "legendFormat": "Output",
+      "range": true,
+      "refId": "3A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_host_gpu_percent",
+      "instant": false,
+      "legendFormat": "GPU",
+      "range": true,
+      "refId": "4A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "vllm:num_requests_running{model_name=\"qwen-demo\"}",
+      "instant": false,
+      "legendFormat": "Active",
+      "range": true,
+      "refId": "6A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "sum(rate(vllm:generation_tokens_total{model_name=\"qwen-demo\"}[5s]))",
+      "instant": false,
+      "legendFormat": "Output",
+      "range": true,
+      "refId": "7A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_cupti_tensor_active_percent",
+      "instant": false,
+      "legendFormat": "Tensor",
+      "range": true,
+      "refId": "8A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_cupti_dram_throughput_percent",
+      "instant": false,
+      "legendFormat": "DRAM",
+      "range": true,
+      "refId": "9A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "vllm:num_requests_running{model_name=\"qwen-demo\"}",
+      "instant": false,
+      "legendFormat": "Active",
+      "range": true,
+      "refId": "11A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "vllm:num_requests_waiting{model_name=\"qwen-demo\"}",
+      "instant": false,
+      "legendFormat": "Waiting",
+      "range": true,
+      "refId": "11B",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_bench_demo_ttft_p95_ms and on() (max_over_time(lab_bench_target[5s]) > 0)",
+      "instant": false,
+      "legendFormat": "P95",
+      "range": true,
+      "refId": "12A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "vector(1000)",
+      "instant": false,
+      "legendFormat": "1 s",
+      "range": true,
+      "refId": "12B",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_bench_demo_success_rate and on() (max_over_time(lab_bench_target[5s]) > 0)",
+      "instant": false,
+      "legendFormat": "Success",
+      "range": true,
+      "refId": "13A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_bench_demo_goodput and on() (max_over_time(lab_bench_target[5s]) > 0)",
+      "instant": false,
+      "legendFormat": "Good",
+      "range": true,
+      "refId": "13B",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "lab_bench_demo_slo_pct and on() (max_over_time(lab_bench_target[5s]) > 0)",
+      "instant": false,
+      "legendFormat": "Pass",
+      "range": true,
+      "refId": "14A",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom-local"
+      },
+      "expr": "vector(95)",
+      "instant": false,
+      "legendFormat": "Target",
+      "range": true,
+      "refId": "14B",
+      "intervalMs": 1000,
+      "maxDataPoints": 300
+    }
+  ],
+  "result": {
+    "results": {
+      "11A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "11A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: vllm:num_requests_running{model_name=\"qwen-demo\"}\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "vllm:num_requests_running",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "vllm:num_requests_running",
+                    "engine": "0",
+                    "instance": "127.0.0.1:8000",
+                    "job": "vllm",
+                    "model_name": "qwen-demo"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Active"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  4,
+                  4,
+                  1,
+                  4,
+                  4,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  4,
+                  4,
+                  1,
+                  4,
+                  4,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  4,
+                  4,
+                  1,
+                  4,
+                  4,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "11B": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "11B",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: vllm:num_requests_waiting{model_name=\"qwen-demo\"}\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "vllm:num_requests_waiting",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "vllm:num_requests_waiting",
+                    "engine": "0",
+                    "instance": "127.0.0.1:8000",
+                    "job": "vllm",
+                    "model_name": "qwen-demo"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Waiting"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  4,
+                  4,
+                  3,
+                  4,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  28,
+                  24,
+                  20,
+                  16,
+                  15,
+                  12,
+                  8,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "12A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "12A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_bench_demo_ttft_p95_ms and on() (max_over_time(lab_bench_target[5s]) > 0)\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_bench_demo_ttft_p95_ms",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_bench_demo_ttft_p95_ms",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "P95"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  44.21519675033778,
+                  78.76530274925244,
+                  78.75198774936507,
+                  78.7386727494777,
+                  78.72535774959033,
+                  78.71204274970296,
+                  78.70552649974343,
+                  78.70127649975984,
+                  78.70127649975984,
+                  78.69702649977626,
+                  78.69702649977626,
+                  78.69702649977626,
+                  78.69702649977626,
+                  86.08132834888238,
+                  1243.0354791004902,
+                  1243.0287523005063,
+                  1243.0220255005224,
+                  1243.0152987005386,
+                  1243.0033211503542,
+                  1242.9998892002914,
+                  1242.989593350103,
+                  1242.9758655498517,
+                  1242.9758655498517,
+                  1242.9758655498517,
+                  1242.9758655498517,
+                  109.33329785011665,
+                  1243.0315441994935,
+                  2347.582897648681,
+                  3455.5628344996876,
+                  4564.272192300177,
+                  5671.140634849689,
+                  6783.156224198865,
+                  6783.156224198865,
+                  7903.604787799759,
+                  7903.604787799759,
+                  7903.604787799759,
+                  7903.604787799759
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "12B": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "12B",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: vector(1000)\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {},
+                  "config": {
+                    "displayNameFromDS": "1 s"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000,
+                  1000
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "13A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "13A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_bench_demo_success_rate and on() (max_over_time(lab_bench_target[5s]) > 0)\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_bench_demo_success_rate",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_bench_demo_success_rate",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Success"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  1.854454456124017,
+                  2.1362889466291386,
+                  2.7514390920662524,
+                  3.0412300762727043,
+                  3.2093367719896455,
+                  3.439625941751826,
+                  3.5035125024424074,
+                  3.5494877830395835,
+                  3.136231035151184,
+                  3.5592109320171694,
+                  3.5592109320171694,
+                  3.5592109320171694,
+                  3.5592109320171694,
+                  2.1318069277366583,
+                  2.7499892575958698,
+                  3.039759908373171,
+                  3.348794201282442,
+                  3.441971511441262,
+                  3.506581039522327,
+                  3.1728834649154076,
+                  3.141713191514344,
+                  3.542157095635119,
+                  3.542157095635119,
+                  3.542157095635119,
+                  3.542157095635119,
+                  2.1352157463682464,
+                  2.749732571664662,
+                  3.211182715169069,
+                  3.351423149477538,
+                  3.4413832466930083,
+                  3.5061443381163704,
+                  3.5525012674411607,
+                  3.1393613064653123,
+                  3.574620423012586,
+                  3.574620423012586,
+                  3.574620423012586,
+                  3.574620423012586
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "13B": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "13B",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_bench_demo_goodput and on() (max_over_time(lab_bench_target[5s]) > 0)\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_bench_demo_goodput",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_bench_demo_goodput",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Good"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  1.854454456124017,
+                  2.1362889466291386,
+                  2.7514390920662524,
+                  3.0412300762727043,
+                  3.2093367719896455,
+                  3.439625941751826,
+                  3.5035125024424074,
+                  3.5494877830395835,
+                  3.136231035151184,
+                  3.5592109320171694,
+                  3.5592109320171694,
+                  3.5592109320171694,
+                  3.5592109320171694,
+                  2.1318069277366583,
+                  1.3749946287979349,
+                  1.013253302791057,
+                  0.8371985503206105,
+                  0.6883943022882524,
+                  0.5844301732537212,
+                  0.5076613543864652,
+                  0.44881617021633485,
+                  0.44276963695438987,
+                  0.44276963695438987,
+                  0.44276963695438987,
+                  0.44276963695438987,
+                  2.1352157463682464,
+                  1.374866285832331,
+                  1.0703942383896896,
+                  0.8378557873693845,
+                  0.6882766493386017,
+                  0.5843573896860618,
+                  0.507500181063023,
+                  0.4484801866379018,
+                  0.4468275528765733,
+                  0.4468275528765733,
+                  0.4468275528765733,
+                  0.4468275528765733
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "14A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "14A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_bench_demo_slo_pct and on() (max_over_time(lab_bench_target[5s]) > 0)\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_bench_demo_slo_pct",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_bench_demo_slo_pct",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Pass"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  100,
+                  50,
+                  33.333333333333336,
+                  25,
+                  20,
+                  16.666666666666668,
+                  16,
+                  14.285714285714286,
+                  12.5,
+                  12.5,
+                  12.5,
+                  12.5,
+                  100,
+                  50,
+                  33.333333333333336,
+                  25,
+                  20,
+                  16.666666666666668,
+                  14.285714285714286,
+                  14.285714285714286,
+                  12.5,
+                  12.5,
+                  12.5,
+                  12.5
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "14B": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "14B",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: vector(95)\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {},
+                  "config": {
+                    "displayNameFromDS": "Target"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95,
+                  95
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "2A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "2A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_bench_demo_done and on() (max_over_time(lab_bench_target[5s]) > 0)\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_bench_demo_done",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_bench_demo_done",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Completed"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  32,
+                  0,
+                  4,
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  28,
+                  28,
+                  32,
+                  32,
+                  32,
+                  32,
+                  0,
+                  4,
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  25,
+                  28,
+                  32,
+                  32,
+                  32,
+                  32,
+                  0,
+                  4,
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  28,
+                  28,
+                  32,
+                  32,
+                  32,
+                  32
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "3A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "3A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: sum(rate(vllm:generation_tokens_total{model_name=\"qwen-demo\"}[5s]))\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {},
+                  "config": {
+                    "displayNameFromDS": "Output"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  23.75,
+                  0,
+                  0,
+                  56.25,
+                  168.25,
+                  282.25,
+                  396.25,
+                  456,
+                  465,
+                  467,
+                  466,
+                  463,
+                  390.75,
+                  274.75,
+                  161.75,
+                  48.75,
+                  0,
+                  0,
+                  57.25,
+                  169.25,
+                  284.25,
+                  399.25,
+                  455,
+                  461,
+                  460,
+                  460,
+                  462,
+                  393.75,
+                  279.75,
+                  164.75,
+                  49.75,
+                  0,
+                  0,
+                  51.25,
+                  164.25,
+                  279.25,
+                  393.25,
+                  461,
+                  467,
+                  465,
+                  465,
+                  460,
+                  392.75,
+                  279.75,
+                  165.75,
+                  51.75,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "4A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "4A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_host_gpu_percent\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_host_gpu_percent",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_host_gpu_percent",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "GPU"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  84,
+                  88,
+                  88,
+                  92,
+                  88,
+                  88,
+                  87,
+                  86,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  88,
+                  88,
+                  88,
+                  83,
+                  91,
+                  84,
+                  89,
+                  88,
+                  89,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  84,
+                  86,
+                  88,
+                  89,
+                  89,
+                  88,
+                  86,
+                  86,
+                  89,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "6A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "6A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: vllm:num_requests_running{model_name=\"qwen-demo\"}\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "vllm:num_requests_running",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "vllm:num_requests_running",
+                    "engine": "0",
+                    "instance": "127.0.0.1:8000",
+                    "job": "vllm",
+                    "model_name": "qwen-demo"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Active"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  4,
+                  4,
+                  1,
+                  4,
+                  4,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  4,
+                  4,
+                  1,
+                  4,
+                  4,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4,
+                  4,
+                  4,
+                  4,
+                  1,
+                  4,
+                  4,
+                  4,
+                  4,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "7A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "7A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: sum(rate(vllm:generation_tokens_total{model_name=\"qwen-demo\"}[5s]))\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "Value",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {},
+                  "config": {
+                    "displayNameFromDS": "Output"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  23.75,
+                  0,
+                  0,
+                  56.25,
+                  168.25,
+                  282.25,
+                  396.25,
+                  456,
+                  465,
+                  467,
+                  466,
+                  463,
+                  390.75,
+                  274.75,
+                  161.75,
+                  48.75,
+                  0,
+                  0,
+                  57.25,
+                  169.25,
+                  284.25,
+                  399.25,
+                  455,
+                  461,
+                  460,
+                  460,
+                  462,
+                  393.75,
+                  279.75,
+                  164.75,
+                  49.75,
+                  0,
+                  0,
+                  51.25,
+                  164.25,
+                  279.25,
+                  393.25,
+                  461,
+                  467,
+                  465,
+                  465,
+                  460,
+                  392.75,
+                  279.75,
+                  165.75,
+                  51.75,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "8A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "8A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_cupti_tensor_active_percent\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_cupti_tensor_active_percent",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_cupti_tensor_active_percent",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "Tensor"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  3.03829,
+                  3.03829,
+                  8.34403,
+                  8.34403,
+                  8.45165,
+                  8.45165,
+                  8.45165,
+                  8.32846,
+                  8.32846,
+                  7.02873,
+                  7.02873,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1.56279,
+                  1.56279,
+                  6.95953,
+                  6.95953,
+                  8.19026,
+                  8.19026,
+                  8.3794,
+                  8.3794,
+                  8.57173,
+                  8.57173,
+                  1.50264,
+                  1.50264,
+                  0,
+                  0,
+                  0,
+                  0,
+                  6.84868,
+                  6.84868,
+                  8.58102,
+                  8.58102,
+                  8.55104,
+                  8.55104,
+                  7.30206,
+                  7.30206,
+                  4.66793,
+                  4.66793,
+                  0,
+                  0
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "9A": {
+        "status": 200,
+        "frames": [
+          {
+            "schema": {
+              "refId": "9A",
+              "meta": {
+                "type": "timeseries-multi",
+                "typeVersion": [
+                  0,
+                  1
+                ],
+                "custom": {
+                  "calculatedMinStep": 1000,
+                  "resultType": "matrix"
+                },
+                "executedQueryString": "Expr: lab_cupti_dram_throughput_percent\nStep: 1s"
+              },
+              "fields": [
+                {
+                  "name": "Time",
+                  "type": "time",
+                  "typeInfo": {
+                    "frame": "time.Time"
+                  },
+                  "config": {
+                    "interval": 1000
+                  }
+                },
+                {
+                  "name": "lab_cupti_dram_throughput_percent",
+                  "type": "number",
+                  "typeInfo": {
+                    "frame": "float64"
+                  },
+                  "labels": {
+                    "__name__": "lab_cupti_dram_throughput_percent",
+                    "instance": "127.0.0.1:9116",
+                    "job": "lab-host"
+                  },
+                  "config": {
+                    "displayNameFromDS": "DRAM"
+                  }
+                }
+              ]
+            },
+            "data": {
+              "values": [
+                [
+                  1798315952000,
+                  1798315953000,
+                  1798315954000,
+                  1798315955000,
+                  1798315956000,
+                  1798315957000,
+                  1798315958000,
+                  1798315959000,
+                  1798315960000,
+                  1798315961000,
+                  1798315962000,
+                  1798315963000,
+                  1798315964000,
+                  1798315965000,
+                  1798315966000,
+                  1798315967000,
+                  1798315968000,
+                  1798315969000,
+                  1798315970000,
+                  1798315971000,
+                  1798315972000,
+                  1798315973000,
+                  1798315974000,
+                  1798315975000,
+                  1798315976000,
+                  1798315977000,
+                  1798315978000,
+                  1798315979000,
+                  1798315980000,
+                  1798315981000,
+                  1798315982000,
+                  1798315983000,
+                  1798315984000,
+                  1798315985000,
+                  1798315986000,
+                  1798315987000,
+                  1798315988000,
+                  1798315989000,
+                  1798315990000,
+                  1798315991000,
+                  1798315992000,
+                  1798315993000,
+                  1798315994000,
+                  1798315995000,
+                  1798315996000,
+                  1798315997000,
+                  1798315998000
+                ],
+                [
+                  0.00053996,
+                  0.00053996,
+                  0.000437042,
+                  0.000437042,
+                  12.8004,
+                  12.8004,
+                  31.2116,
+                  31.2116,
+                  31.5649,
+                  31.5649,
+                  31.5649,
+                  31.4587,
+                  31.4587,
+                  30.9199,
+                  30.9199,
+                  0.00143809,
+                  0.00143809,
+                  0.00121544,
+                  0.00121544,
+                  1.99628,
+                  1.99628,
+                  32.6405,
+                  32.6405,
+                  31.0539,
+                  31.0539,
+                  30.7529,
+                  30.7529,
+                  31.357,
+                  31.357,
+                  8.37841,
+                  8.37841,
+                  0.00126906,
+                  0.00126906,
+                  0.00115931,
+                  0.00115931,
+                  23.0459,
+                  23.0459,
+                  31.3169,
+                  31.3169,
+                  31.2867,
+                  31.2867,
+                  31.8596,
+                  31.8596,
+                  17.9112,
+                  17.9112,
+                  0.00133976,
+                  0.00133976
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

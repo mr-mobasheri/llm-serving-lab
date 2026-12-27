@@ -1,0 +1,2 @@
+# Python csv.writer emits CRLF by default.
+*.csv whitespace=cr-at-eol

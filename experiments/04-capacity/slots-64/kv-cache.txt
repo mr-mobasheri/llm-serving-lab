@@ -1,0 +1,4 @@
+Model loading took 0.9277 GiB and 0.264740 seconds
+Available KV cache memory: 2.83 GiB
+GPU KV cache size: 247,536 tokens
+Maximum concurrency for 1,024 tokens per request: 241.73x

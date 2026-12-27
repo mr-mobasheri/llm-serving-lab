@@ -1,0 +1,84 @@
+CUPTI chip catalogue only: AD107 (no hardware samples)
+PM Sampling
+type=0 total base metrics=694
+  dram__cycles_active
+  dram__cycles_elapsed
+  dram__cycles_in_frame
+  dram__cycles_in_region
+  dramc__cycles_active
+  dramc__cycles_elapsed
+  dramc__cycles_in_frame
+  dramc__cycles_in_region
+  fbpa__cycles_active
+  fbpa__cycles_elapsed
+  fbpa__cycles_in_frame
+  fbpa__cycles_in_region
+type=1 total base metrics=647
+type=2 total base metrics=185
+  dram__read_throughput
+  dram__read_throughput_internal_activity
+  dram__throughput
+  dram__write_throughput
+  dram__write_throughput_internal_activity
+  dramc__read_throughput
+  dramc__read_throughput_internal_activity
+  dramc__throughput
+  dramc__write_throughput
+  dramc__write_throughput_internal_activity
+  fbpa__dram_read_throughput
+  fbpa__dram_read_throughput_internal_activity
+  fbpa__dram_write_throughput
+  fbpa__dram_write_throughput_internal_activity
+  fbpa__throughput
+  fbpa__throughput_internal_activity
+dram__bytes_read.sum : CUPTI_ERROR_INVALID_METRIC_NAME
+dram__bytes_write.sum : CUPTI_ERROR_INVALID_METRIC_NAME
+dram__bytes.sum : CUPTI_ERROR_INVALID_METRIC_NAME
+dram__throughput.avg.pct_of_peak_sustained_elapsed : DRAM throughput
+dram__cycles_active.sum : # of cycles where DRAM was active
+read and write: CUPTI_ERROR_INVALID_PARAMETER
+total: CUPTI_ERROR_INVALID_PARAMETER
+current metrics: config bytes=2288 passes=1
+current metrics + DRAM read/write percentages: config bytes=2288 passes=1
+current metrics + read and write: CUPTI_ERROR_INVALID_PARAMETER
+current metrics + total: CUPTI_ERROR_INVALID_PARAMETER
+Range Profiler
+type=0 total base metrics=2691
+  dram__bytes
+  dram__bytes_read
+  dram__bytes_write
+  dram__cycles_active
+  dram__cycles_active_read
+  dram__cycles_active_write
+  dram__cycles_elapsed
+  dram__cycles_in_frame
+  dram__cycles_in_region
+  dram__sectors
+  dram__sectors_read
+  dram__sectors_write
+  dramc__sectors
+  dramc__sectors_op_read
+  dramc__sectors_op_write
+  fbpa__cycles_active
+  fbpa__cycles_elapsed
+  fbpa__cycles_in_frame
+  fbpa__cycles_in_region
+  fbpa__dram_cycles_elapsed
+  fbpa__dram_read_bytes
+  fbpa__dram_read_sectors
+  fbpa__dram_sectors
+  fbpa__dram_write_bytes
+  fbpa__dram_write_sectors
+type=1 total base metrics=163
+type=2 total base metrics=26
+  dram__throughput
+  fbpa__dram_read_throughput
+  fbpa__dram_write_throughput
+  fbpa__throughput
+dram__bytes_read.sum : # of bytes read from DRAM
+dram__bytes_write.sum : # of bytes written to DRAM
+dram__bytes.sum : # of bytes accessed in DRAM
+dram__throughput.avg.pct_of_peak_sustained_elapsed : DRAM throughput
+dram__cycles_active.sum : # of cycles where DRAM was active
+read and write: config bytes=928 passes=1
+total: config bytes=928 passes=1

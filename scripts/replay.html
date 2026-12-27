@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>vLLM • Offline Grafana Replay</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1014;--panel:#181b21;--line:#30353e;--text:#f2f4fa;--mute:#abb4c4;--accent:#ffa65b;--green:#73d6a0;--blue:#77b7ff;--red:#ff8083}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Tahoma,"DejaVu Sans",sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:6px;white-space:nowrap;line-height:1.55;padding:6px 11px}
+button:hover,select:hover{background:#292e37}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+select,option{background:#20242c;border-color:#404653}
+h1,h2,p{margin:0}bdi,[dir=ltr],.num,svg{font-family:Arial,"DejaVu Sans",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+main{width:min(100%,1700px);min-height:100svh;margin:auto;padding:0 clamp(14px,2.4vw,48px) 14px;display:grid;grid-template-rows:auto auto 1fr auto;gap:12px}
+header,nav,.flex,.controls,.brand,.head,.legend,.legend span,.segment,.track,#play,.aside-head{display:flex;align-items:center}
+header{height:60px;border-bottom:1px solid var(--line);justify-content:space-between}
+.brand{font-size:20px;gap:10px;font-weight:bold}.brand svg{color:var(--accent)}
+.badge{color:var(--accent);font-size:12px;background:#30251e;border:1px solid #573b28;padding:3px 9px;border-radius:5px;line-height:1.6;font-weight:normal}
+.flex{gap:9px}.lite,.foot,#details{color:var(--mute);font-size:13px}
+#details{border-color:var(--line)}
+nav{gap:6px;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{color:var(--mute);font-size:clamp(14px,1.15vw,19px);padding:10px 0;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line)}
+nav button[aria-pressed=true]{color:var(--text);background:#29221e;border-color:#a26538}
+nav bdi{font:bold 14px monospace;letter-spacing:1px;color:#8792a3}nav [aria-pressed=true] bdi{color:var(--accent)}
+.layout{direction:ltr;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29vw,456px);gap:12px}
+aside,.panel,footer,dialog{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+aside{direction:ltr;display:flex;flex-direction:column;padding:clamp(14px,1.4vw,24px);gap:14px}
+.aside-head{justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:13px}
+#cap{font:13px monospace;color:#c3ccda}
+h1{font-size:clamp(19px,1.52vw,25px);line-height:1.7}
+#config{color:var(--mute);font-size:13px;line-height:1.85;margin-top:5px}
+#options{display:flex;gap:6px;flex-wrap:wrap}#options select{font-size:13px;padding:4px 7px;flex:1}
+.summary{margin-top:auto;margin-bottom:auto}#label{font-size:13px;color:var(--mute);margin-bottom:5px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:clamp(15px,1.24vw,20px);text-align:center;direction:ltr;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;color:var(--mute);font-weight:normal}td:first-child{color:#c3ccda}
+tr.current{background:#313038;box-shadow:inset 3px 0 var(--accent)}
+td strong{color:var(--green)}.bad{color:var(--red)}.explain{margin-top:9px;font-size:12.5px;color:var(--mute)}
+#take{background:#202631;padding:11px 13px;border-left:3px solid var(--blue);border-radius:4px;font-size:clamp(14px,1.08vw,17px);line-height:1.9}
+.charts{min-width:0;display:grid;grid-template-rows:auto 1fr 1fr;gap:9px}
+.segment{margin:0 12px 0 47px;gap:0;overflow:hidden;border-radius:5px}
+.segment button{min-width:0;border-radius:0;flex-basis:0;padding:5px 0;font:600 13px/1.5 Arial,sans-serif;background:#1e2128;color:#c9d1df;border-left:2px solid var(--bg)}
+.segment button:hover{background:#363e4c}
+.segment button.on{background:#3a2a21;color:var(--accent)}
+.panel{position:relative;display:grid;grid-template-rows:auto 1fr;min-width:0;min-height:172px;overflow:hidden}
+.head{padding:10px 15px 3px;justify-content:space-between;gap:4px;flex-wrap:wrap}
+h2{font-size:clamp(16px,1.28vw,22px);font-weight:600;line-height:1.5}
+.legend{gap:14px;font-size:13px}.legend span{gap:6px}.legend i{width:9px;height:9px;border-radius:2px}
+.legend strong{font-size:16px;min-width:1em}.plot{position:relative;min-height:135px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot text{fill:#aeb8c9;font-size:12px}.plot .grid{stroke:#303641;stroke-width:1}
+#tooltip{position:fixed;z-index:5;pointer-events:none;background:#0c0e12f5;border:1px solid #454c58;box-shadow:0 5px 20px #0006;padding:8px 13px;font-size:14px;white-space:pre;line-height:1.7;border-radius:5px}
+footer{padding:10px 14px}.controls{gap:12px}#play{background:var(--accent);color:#28180c;font-weight:bold;gap:7px;min-width:100px;justify-content:center;direction:ltr}
+#play:hover{background:#ffbb83}.icon{display:grid;place-items:center;padding:7px}.icon svg,#play svg{width:20px;height:20px}
+.track{gap:10px;flex:1;min-width:0}input[type=range]{width:100%;min-width:55px;accent-color:var(--accent);cursor:pointer}
+time{font:15px monospace;white-space:nowrap}#end{color:var(--mute)}.foot{display:flex;justify-content:space-between;gap:10px;margin-top:7px}
+dialog{color:var(--text);max-width:min(660px,94vw);padding:20px 26px}dialog::backdrop{background:#030408c9}dialog p{margin:12px 0;line-height:1.95}
+dialog code{direction:ltr;unicode-bidi:isolate;color:#b9d8fa;overflow-wrap:anywhere}dialog button{border-color:var(--line)}
+@media(max-height:790px) and (min-width:901px){
+main{gap:8px;padding-bottom:8px}header{height:47px}nav button{padding:6px}aside{gap:5px;padding:11px}aside h1{font-size:18px;line-height:1.35}td,th{padding:2px 2px}#take{padding:9px 10px}
+footer{padding:7px 12px}.foot{margin-top:4px;font-size:12px}.head{padding-top:6px}.charts{gap:6px}
+}
+@media(max-width:1000px){.machine{display:none}.layout{grid-template-columns:minmax(0,1fr) 315px}.legend{gap:8px}.head{padding:6px 10px}}
+@media(max-width:900px){
+.layout{display:contents}main{display:flex;flex-direction:column;gap:9px}.charts{order:2}.panel{min-height:210px}aside{order:4;gap:12px}footer{order:3}nav{grid-template-columns:1fr 1fr}nav button{padding:6px;gap:6px}
+#cap{font-size:12px}.controls{gap:6px}.foot{font-size:12px}.brand{font-size:16px;gap:6px}
+}
+@media(max-width:600px){
+main{padding:0 8px 8px}header{height:48px}.brand svg,.hotkeys,#details span{display:none}.brand{font-size:15px}.badge{font-size:11px;padding:2px 6px}
+#details{font-size:12px;padding:4px 6px}.controls{flex-wrap:wrap;justify-content:space-between}.track{flex-basis:100%;order:-1}.segment button{font-size:11px}.foot{font-size:11px}.legend{font-size:12px}.legend strong{font-size:14px}
+nav button{font-size:13px}nav bdi{font-size:11px}.plot text{font-size:10px}
+}
+</style>
+<main>
+<header>
+ <div class="flex"><button id="details">Data<span> and methods</span></button><span class="machine lite" dir="ltr">RTX 4050 Laptop &nbsp; / &nbsp; Qwen2.5 0.5B &nbsp; / &nbsp; BF16</span></div>
+ <div class="brand" dir="ltr"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 6A13 13 0 1 1 3 16M2 5l5 2 1-6"/><path d="M11 20v-4m5 4V10m5 10v-7"/></svg>vLLM <span class="full">Replay</span><span class="badge" dir="ltr">Offline replay</span></div>
+</header>
+<nav aria-label="Select experiment"></nav>
+<div class="layout">
+ <section class="charts" dir="ltr">
+  <div class="segment" id="segments" aria-label="Start at a client count"></div>
+  <div class="panel"><div class="head"></div><div class="plot"></div></div>
+  <div class="panel"><div class="head"></div><div class="plot"></div></div>
+ </section>
+ <aside>
+  <div class="aside-head"><span id="cap"></span><span id="work"></span></div>
+  <div><h1></h1><p id="config"></p></div>
+  <div id="options" hidden>
+   <select id="scope" aria-label="Load"></select>
+   <select id="repeat" aria-label="Run"><option value="r1">Run 1</option><option value="r2">Run 2</option><option value="r3">Run 3</option></select>
+  </div>
+  <div class="summary"><div id="label"></div><table></table><p class="explain"></p></div>
+  <p id="take"></p>
+ </aside>
+</div>
+<footer>
+ <div class="controls" dir="ltr">
+  <button id="play"></button>
+  <button class="icon" id="reset" title="Restart (R)" aria-label="Restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
+  <div class="track"><time id="now"></time><input type="range" min="0" step="any" id="progress" aria-label="Playback position"><time id="end"></time></div>
+  <select id="speed" aria-label="Speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <button class="icon" id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+ </div>
+ <div class="foot"><span id="status"></span><span class="hotkeys">1–4 Select experiment · Space Play or pause · F Full screen</span></div>
+</footer>
+</main>
+<div id="tooltip" dir="ltr" hidden></div>
+<dialog>
+ <div class="aside-head"><h2>How to read this replay</h2><button id="close">Close ×</button></div>
+ <p>This file contains recorded observations. Press Play to reveal samples over time or select a client count to start at that run.</p>
+ <p id="method"></p>
+ <p>The x-axis shows elapsed playback seconds. Vertical lines separate independent runs ordered by load. Idle intervals between runs are omitted. Steps connect observations. Last shows the most recent sample in the current run. A dash means no sample is available yet.</p>
+ <p>Each request has 256 input and 128 output tokens. A successful response must meet <bdi>TTFT ≤ 1 s</bdi> and <bdi>TPOT ≤ 20 ms</bdi> to count toward goodput. Goodput is the number of qualifying responses divided by elapsed seconds. The table shows final results throughout playback.</p>
+ <div class="lite">Source files for this selection</div><div id="paths"></div>
+</dialog>
+<script id="data" type="application/json">@DATA@</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const data=JSON.parse($('#data').textContent), green='#73d6a0', blue='#77b7ff', amber='#ffb261', red='#ff8083';
+const fmt=(n,d=2)=>n.toFixed(d);
+function clock(t){
+ const tenths=Math.round(t*10);
+ return String(Math.floor(tenths/600)).padStart(2,'0')+':'+(tenths%600/10).toFixed(1).padStart(4,'0');
+}
+const focusLevels=[43,44,45,46,64];
+const names=['Serial requests','Batching','Queues and SLOs','Replica capacity'];
+const questions=['Does a longer queue of serial work increase speed?','How many tokens does one engine step produce?','How many responses meet both deadlines?','When does service quality decline?'];
+const config=[
+ 'One client waits for the full response before sending the next request.',
+ 'One, two and four clients each keep one request in flight.',
+ 'Only four sequences can run at once. The first token must arrive within one second and average time per output token must stay at or below 20 ms.',
+ 'At least 95% of responses must meet both deadlines with zero errors. The plots show one run.'
+];
+const insights=[
+ 'All four groups stayed close to 125 tokens/s as the completion count rose to 32.',
+ 'At four clients the engine produced almost four tokens per step. Output rose to 3.64 times the serial rate.',
+ 'All 32 requests succeeded at 32 clients. Only four met both deadlines. The queue peaked at 28.',
+ 'From 45 to 46 clients, throughput fell by about 1% while goodput nearly halved.'
+];
+const methods=[
+ 'Completion steps come from client timestamps. Output uses the five-second rate from Grafana query 3A. Group rates come from blocks.csv.',
+ 'Active requests come from vLLM and throughput from the five-second rate in Grafana query 7A. Tokens per step are run averages from iterations.csv. The DRAM index comes from a separate decode profile in classroom-decode.csv. Its absolute scale remains unverified.',
+ 'Queue counts come from vLLM. Success and goodput use Grafana queries 13A and 13B. The last sample may differ from the final run average.',
+ 'Each TPOT point marks one response at completion. Rates are cumulative counts divided by elapsed time at service observations and run end. They begin after the first completion. The table pools three runs of 128 requests from comparison.csv.'
+];
+let exp=1, clips=[], duration=0, position=0, playing=false, previous=0, frame=0, plots=[];
+$('nav').innerHTML=names.map((n,i)=>'<button><bdi>0'+(i+1)+'</bdi>'+n+'</button>').join('');
+$$('nav button').forEach((b,i)=>b.onclick=()=>load(i+1));
+$('#scope').innerHTML='<option value="demo">Selected levels</option>'+Object.keys(data.capacity).map(c=>'<option value="'+c+'">'+c+(c==='1'?' client':' clients')+'</option>').join('');
+$('#scope').onchange=$('#repeat').onchange=()=>load(4);
+$$('select').forEach(el=>el.addEventListener('change',()=>el.blur()));
+function summary(){
+ let headers, rows, label, caption;
+ const mark=v=>'<strong>'+v+'</strong>';
+ if(exp===1){
+  label='Four consecutive groups';
+  headers=['Requests','Output tok/s'];
+  rows=data.blocks.map((r,i)=>[1+i*8+' – '+(i+1)*8,mark(fmt(r,1))]);
+  caption='Each group contains eight responses.';
+ }else if(exp===2){
+  label='Final results by concurrency';
+  headers=['Clients','tok/s','tok/step','DRAM*'];
+  rows=clips.map(r=>[r.c,fmt(r.throughput,1),mark(fmt(r.iteration)),fmt(r.dram)]);
+  caption='* Relative DRAM reads per token from a separate decode profile. One sequence sets the baseline at 100.';
+ }else if(exp===3){
+  label='Final results per 32 requests';
+  headers=['Clients','On time','SLO','Goodput'];
+  rows=clips.map(r=>[r.c,r.passed+' / 32',fmt(100*r.passed/32,1)+'%',mark(fmt(r.goodput))]);
+  caption='Goodput counts on-time responses per second.';
+ }else{
+  label='Three runs per load level';
+  headers=['Clients','tok/s','SLO','Goodput'];
+  rows=clips.map(r=>{
+   const a=data.capacity[r.c].summary;
+   return [r.c,fmt(a.throughput,0),'<span class="'+(a.pct<95?'bad':'')+'">'+fmt(a.pct)+'%</span>',mark(fmt(a.goodput))];
+  });
+  caption='Each row pools 384 requests.';
+ }
+ $('#label').textContent=label;
+ $('table').innerHTML='<thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ $('.explain').textContent=caption;
+}
+function load(n){
+ stop();
+ exp=n;
+ const scope=$('#scope').value;
+ const levels=[[1],[1,2,4],[4,8,32],scope==='demo'?focusLevels:[Number(scope)]][n-1];
+ duration=0;
+ clips=levels.map(c=>{
+  const r=n===4?data.capacity[c][$('#repeat').value]:data.runs[c];
+  const offset=duration;
+  duration+=r.duration;
+  return {...r,offset};
+ });
+ const single=n===4&&clips.length===1;
+ $('#options').hidden=n!==4;
+ $$('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));
+ $('h1').textContent=questions[n-1];
+ $('#cap').textContent='max_num_seqs = '+(n===4?64:4);
+ $('#work').textContent=(n===4?'128':'32')+' requests per run';
+ $('#config').textContent=config[n-1];
+ $('#take').textContent=single?'In this run, '+clips[0].passed+' of 128 requests met both deadlines. Select the curated levels to compare loads.':insights[n-1];
+ $('#method').textContent=methods[n-1];
+ $('#paths').innerHTML=clips.map(r=>'<code>'+r.path+'</code>').join('<br>');
+ $('#segments').innerHTML=clips.map(r=>'<button title="Play from this level" style="flex-grow:'+r.duration+'">'+r.c+(innerWidth<620&&clips.length>1?'':r.c===1?' client':' clients')+'</button>').join('');
+ $$('#segments button').forEach((b,i)=>b.onclick=()=>begin(clips[i].offset));
+ $('#progress').max=duration;
+ $('#end').textContent=clock(duration);
+ summary();
+ position=duration;
+ redraw();
+}
+function series(key,title,color,col=1,decimals=0){
+ return {title,color,decimals,parts:clips.map(r=>r[key].map(p=>[p[0]+r.offset,p[col]]))};
+}
+function definitions(){
+ const output=exp<=2&&{title:'Output tokens / s',lines:[series('output','5s rate',green,1,1)]};
+ if(exp===1)return [{title:'Completed requests',lines:[series('done','Completed',blue)],max:32},output];
+ if(exp===2)return [{title:'Active requests',lines:[series('queue','Active',blue)],max:4},output];
+ if(exp===3)return [
+  {title:'Requests',lines:[series('queue','Active',blue),series('queue','Waiting',amber,2)],max:32},
+  {title:'Responses / s',lines:[series('success','Success',blue,1,2),series('good','Goodput',green,1,2)],max:4}
+ ];
+ return [
+  {title:'TPOT · ms / token',lines:[series('tpot','TPOT',blue,1,2)],scatter:true,max:Math.max(25,5*Math.ceil(Math.max(...clips.flatMap(r=>r.tpot.map(p=>p[1])))/5))},
+  {title:'Responses / s',lines:[series('rates','Success',blue,1,2),series('rates','Goodput',green,2,2)]}
+ ];
+}
+function lastAt(list,t){
+ let lo=0,hi=list.length;
+ while(lo<hi){const m=(lo+hi)>>1;if(list[m][0]<=t)lo=m+1;else hi=m}
+ return lo?list[lo-1]:null;
+}
+function indexAt(t){
+ let i=clips.length-1;
+ while(i>0&&clips[i].offset>t)i--;
+ return i;
+}
+function plot(def,i){
+ const panel=$$('.panel')[i], div=panel.querySelector('.plot'),head=panel.querySelector('.head');
+ const {title,lines,scatter}=def;
+ head.innerHTML='<h2>'+title+'</h2><div class="legend"><span class="lite">Last</span>'+lines.map(l=>'<span><i style="background:'+l.color+'"></i>'+l.title+' <strong style="color:'+l.color+'">—</strong></span>').join('')+(scatter?'<span style="color:'+red+'">SLO ≤ 20</span>':'')+'</div>';
+ const w=div.clientWidth,h=div.clientHeight, left=47,right=w-12,top=13,bottom=h-27;
+ const largest=Math.max(...lines.flatMap(l=>l.parts.flat().map(p=>p[1])));
+ const scale=Math.pow(10,Math.floor(Math.log10(largest/4)));
+ const step=[1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*scale>=largest/4)*scale;
+ const max=def.max||4*step, ticks=scatter?Math.round(max/5):4;
+ const x=t=>left+(right-left)*t/duration, y=v=>bottom-(bottom-top)*v/max;
+ const line=(x1,y1,x2,y2,attrs)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+attrs+'/>';
+ const text=(x,y,t,a='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+ let svg='<svg role="img" aria-label="'+title+'"><defs><clipPath id="mask'+i+'"><rect class="mask" x="0" y="0" height="'+h+'"/></clipPath></defs>';
+ for(let k=0;k<=ticks;k++){
+  const v=max*k/ticks;
+  svg+=line(left,y(v),right,y(v),'class="grid"')+text(left-9,y(v)+4,Number(v.toFixed(2)));
+ }
+ const tickCount=Math.max(2,Math.floor((right-left)/78));
+ const dt=[.5,1,2,3,4,5,6,8,10,15,20,30,45,60,90].find(s=>s>=duration/tickCount);
+ for(let t=0;t<duration;t+=dt){
+  if(x(t)>right-18)break;
+  svg+=text(x(t),h-7,t+'s','middle');
+ }
+ clips.slice(1).forEach(r=>{svg+=line(x(r.offset),top,x(r.offset),bottom,'stroke="#6b717b" stroke-dasharray="4 4"')});
+ if(scatter)svg+=line(left,y(20),right,y(20),'stroke="'+red+'" stroke-width="1.5" stroke-dasharray="6 4"');
+ svg+='<g clip-path="url(#mask'+i+')">';
+ lines.forEach((l,j)=>l.parts.forEach(part=>{
+  let d='',prev;
+  for(const [t,v] of part){
+   const px=x(t),py=y(v);
+   const dot=scatter&&v>20?red:l.color;
+   const gap=prev!==undefined&&t-prev>(l.title==='Active'||l.title==='Waiting'||exp===4 ? 0.5 : 1.55);
+   if(!scatter)d+=(prev===undefined||gap)?'M'+px+' '+py:'H'+px+'V'+py;
+   svg+='<circle data-t="'+t+'" cx="'+px+'" cy="'+py+'" r="'+(scatter?2.45:j?2.1:1.75)+'" fill="'+dot+'" opacity="'+(scatter ? 0.72 : 1)+'"/>';
+   prev=t;
+  }
+  if(!scatter){
+   if(lines.length===1&&d.indexOf('M',1)===-1)svg+='<path d="'+d+'V'+bottom+'H'+x(part[0][0])+'Z" fill="'+l.color+'" opacity=".09"/>';
+   svg+='<path d="'+d+'" stroke="'+l.color+'" stroke-width="'+(lines.length>1&&!j?3.5:2)+'" fill="none" '+(j?'stroke-dasharray="5 3"':'')+'/>';
+  }
+ }));
+ svg+='</g>'+line(0,top,0,bottom,'stroke="#ffa65b" stroke-width="1.5" class="needle"')+'</svg>';
+ div.innerHTML=svg;
+ const tip=$('#tooltip');
+ div.onpointermove=e=>{
+  const px=e.clientX-div.getBoundingClientRect().left;
+  const t=(px-left)*duration/(right-left);
+  if(t>position||t<0||t>duration){tip.hidden=true;return}
+  const a=indexAt(t), r=clips[a];
+  const details=lines.map(l=>{
+   const p=lastAt(l.parts[a],t);
+   return p?l.title+'   '+fmt(p[1],l.decimals)+'   @ '+fmt(p[0]-r.offset,3)+' s':l.title+'   —';
+  });
+  tip.textContent=r.c+' client'+(r.c===1?'':'s')+'  ·  sample time in run\n'+details.join('\n');
+  tip.hidden=false;
+  tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14))+'px';
+  tip.style.top=Math.max(6,Math.min(innerHeight-tip.offsetHeight-8,e.clientY+12))+'px';
+ };
+ div.onpointerleave=()=>tip.hidden=true;
+ div.onclick=e=>{stop();seek((e.clientX-div.getBoundingClientRect().left-left)*duration/(right-left))};
+ const mask=div.querySelector('.mask'),needle=div.querySelector('.needle'),labels=head.querySelectorAll('strong');
+ const dots=[...div.querySelectorAll('circle')];
+ const visible=dots.map(e=>Number(e.dataset.t));
+ let shown=-1;
+ return (t,a)=>{
+  if(t!==shown){
+   dots.forEach((dot,j)=>{
+    if(shown<0||(visible[j]<=t)!==(visible[j]<=shown))dot.style.display=visible[j]<=t?'':'none';
+   });
+   shown=t;
+  }
+  mask.setAttribute('width',t===duration?w:x(t));
+  needle.setAttribute('transform','translate('+x(t)+' 0)');
+  needle.style.display=t===duration?'none':'';
+  lines.forEach((l,j)=>{
+   const p=lastAt(l.parts[a],t);
+   labels[j].textContent=p?fmt(p[1],l.decimals):'—';
+  });
+ };
+}
+function redraw(){
+ plots=definitions().map(plot);
+ seek(position);
+}
+function seek(t){
+ position=Math.max(0,Math.min(t,duration));
+ const a=indexAt(position), overview=position===duration;
+ $('#progress').value=position;
+ $('#now').textContent=clock(position);
+ plots.forEach(p=>p(position,a));
+ const row=exp===1?data.runs[1].done.filter((p,j)=>j%8===7&&p[0]<position).length:a;
+ $$('#segments button').forEach((b,i)=>b.classList.toggle('on',!overview&&a===i));
+ $$('tbody tr').forEach((b,i)=>b.classList.toggle('current',!overview&&i===row));
+ $('#status').textContent=(overview?'Overview':(playing?'Playing':'Paused')+' · '+clips[a].c+(clips[a].c===1?' client':' clients'))+(clips.length>1?' · Idle gaps omitted':' · Recorded data')+(exp===4?' · Run '+$('#repeat').value[1]:'');
+}
+function setPlay(){
+ $('#play').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="'+(playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3l15 9L6 21z')+'"/></svg>'+(playing?'Pause':'Play');
+}
+function stop(){
+ playing=false;cancelAnimationFrame(frame);setPlay();$('#tooltip').hidden=true;
+ if(plots.length)seek(position);
+}
+function tick(time){
+ if(!playing)return;
+ if(time-previous>=32){
+  seek(position+(time-previous)*Number($('#speed').value)/1000);
+  previous=time;
+ }
+ if(position>=duration)stop();else frame=requestAnimationFrame(tick);
+}
+function begin(t){
+ cancelAnimationFrame(frame);playing=true;previous=performance.now();setPlay();seek(t);frame=requestAnimationFrame(tick);
+}
+function toggle(){if(playing)stop();else begin(position>=duration?0:position)}
+$('#play').onclick=toggle;
+$('#reset').onclick=()=>begin(0);
+$('#progress').oninput=e=>{const t=Number(e.target.value);previous=performance.now();seek(t)};
+$('#details').onclick=()=>{stop();$('dialog').showModal()};
+$('#close').onclick=()=>$('dialog').close();
+$('#full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||$('dialog').open)return;
+ const key=e.key.toLowerCase();
+ if(e.target.tagName==='SELECT'&&(key===' '||key.startsWith('arrow')))return;
+ if(key===' ')toggle();
+ else if(/^[1-4]$/.test(key))load(Number(key));
+ else if(key==='r')begin(0);
+ else if(key==='f')$('#full').click();
+ else if(key==='arrowleft'||key==='arrowright'){stop();seek(position+(key==='arrowleft'?-2:2))}
+ else return;
+ e.preventDefault();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+load(1);
+new ResizeObserver(redraw).observe($('.charts'));
+</script>
+</html>
